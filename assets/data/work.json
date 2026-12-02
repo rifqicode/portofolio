@@ -6,63 +6,14 @@
     "tracks": [
       {
         "team": {
-          "en": "Site Reliability Engineering",
-          "id": "Site Reliability Engineering"
-        },
-        "techStack": ["Node.js", "Bash", "PostgreSQL", "Elasticsearch", "Grafana", "Loki", "Claude Code", "Lark API", "Docker", "Kubernetes", "GitLab CI/CD", "Linux"],
-        "workDetails": [
-          {
-            "description": "Built SRE Assistant, an AI assistant that helps investigate issues within each project's scope by reviewing the codebase and Grafana telemetry.",
-            "descriptionId": "Membangun SRE Assistant, AI assistant yang membantu investigasi issue sesuai scope project dengan memeriksa codebase dan telemetry di Grafana."
-          },
-          {
-            "description": "Set up Grafana alerts and automated notifications to support issue monitoring.",
-            "descriptionId": "Menyiapkan alert Grafana dan notifikasi otomatis untuk membantu monitoring issue."
-          },
-          {
-            "description": "Automated data validation and reporting to Google Docs to support routine operational checks.",
-            "descriptionId": "Mengotomatisasi data validation dan pembuatan report ke Google Docs untuk mendukung pengecekan operasional rutin."
-          },
-          {
-            "description": "Wrote scripts to automatically check data synchronization between PostgreSQL and Elasticsearch and identify inconsistencies.",
-            "descriptionId": "Membuat script untuk mengecek sinkronisasi data PostgreSQL dan Elasticsearch secara otomatis serta mengidentifikasi inkonsistensi data."
-          },
-          {
-            "description": "Handled client issue tickets, including investigating issues, documenting root-cause analysis (RCA), and creating hotfixes.",
-            "descriptionId": "Menangani ticket issue dari klien, mulai dari investigasi issue, penyusunan dokumen root-cause analysis (RCA), hingga pembuatan hotfix."
-          },
-          {
-            "description": "Handled application deployments using Kubernetes.",
-            "descriptionId": "Menangani deployment aplikasi menggunakan Kubernetes."
-          },
-          {
-            "description": "Created GitLab CI/CD pipelines to automate security checks.",
-            "descriptionId": "Membuat pipeline GitLab CI/CD untuk menjalankan security checks secara otomatis."
-          },
-          {
-            "description": "Developed eVoucher features for MyPertamina covering BBM Product and Source of Fund CRUD APIs, program redeem rules and validation, and an isTransferrable configuration to control voucher transfers.",
-            "descriptionId": "Mengembangkan fitur eVoucher untuk MyPertamina yang mencakup API CRUD BBM Product dan Source of Fund, konfigurasi dan validasi redeem rule pada program, serta pengaturan isTransferrable untuk mengontrol transfer voucher."
-          }
-        ]
-      },
-      {
-        "team": {
           "en": "Core Platform",
           "id": "Core Platform"
         },
         "techStack": ["Go", "Gin", "PostgreSQL", "Kafka", "Debezium", "Redis", "Docker", "Node.js", "AWS"],
         "workDetails": [
           {
-            "description": "Rebuilt the core SaaS authentication service in Go within one month, replacing an end-of-life Node.js v10 runtime while preserving backward compatibility, addressing legacy security vulnerabilities, and enabling new features.",
-            "descriptionId": "Membangun ulang layanan authentication inti SaaS menggunakan Go dalam satu bulan untuk menggantikan runtime Node.js v10 yang sudah end-of-life. Migrasi ini mempertahankan backward compatibility, mengatasi celah keamanan lama, dan mendukung pengembangan fitur baru."
-          },
-          {
-            "description": "Maintained and scaled the SaaS background worker monorepo, covering asynchronous runners, batch customer rewards, and atomic card balance and wallet unification.",
-            "descriptionId": "Mengelola dan mengembangkan monorepo background worker SaaS untuk asynchronous runner, pemrosesan reward pelanggan secara batch, serta penyatuan saldo kartu dan wallet secara atomic."
-          },
-          {
-            "description": "Built Custom Variant Order support and batch catalog categorization in the inventory microservice, including high-cardinality SKU search, multi-attribute product variants, and streaming catalog exports. Optimized query plans for heavy merchant read traffic.",
-            "descriptionId": "Membangun fitur Custom Variant Order dan kategorisasi katalog secara batch pada microservice inventory, termasuk pencarian SKU dengan cardinality tinggi, varian produk multi-attribute, dan streaming export katalog. Mengoptimalkan query plan untuk menangani read traffic merchant yang tinggi."
+            "description": "Rebuilt the core SaaS authentication service in Go within one month, replacing an end-of-life Node.js v10 runtime while preserving backward compatibility, closing legacy security vulnerabilities, and unblocking new features.",
+            "descriptionId": "Membangun ulang layanan authentication inti SaaS dengan Go dalam satu bulan untuk menggantikan runtime Node.js v10 yang sudah end-of-life, dengan tetap menjaga backward compatibility, menutup celah keamanan lama, dan membuka jalan bagi pengembangan fitur baru."
           },
           {
             "description": "Designed and shipped Fraud Manager v2 in under two weeks. Replaced hardcoded fraud rules with a dashboard where operations teams can configure transaction thresholds, auto-lock triggers, and rejection rules without a code deployment, helping reduce financial risk.",
@@ -73,28 +24,16 @@
             "descriptionId": "Merancang pipeline agregasi real-time dengan Debezium CDC dan Apache Kafka untuk menyinkronkan data antar-microservice ke satu single source of truth, mengatasi inkonsistensi data, dan meningkatkan akurasi laporan."
           },
           {
-            "description": "Built a WhatsApp template creation API supporting multiple vendors, including vFirst, Meta, and Bahasa AI.",
-            "descriptionId": "Membangun API untuk membuat template WhatsApp yang mendukung beberapa vendor, termasuk vFirst, Meta, dan Bahasa AI."
+            "description": "Owned secure card and balance migration; resolved race conditions on balance updates and added saga-based compensation so partial service failures recover cleanly.",
+            "descriptionId": "Memegang migrasi kartu dan saldo user secara secure; menyelesaikan race condition pada pembaruan saldo dan menambahkan kompensasi berbasis saga agar kegagalan parsial service bisa dipulihkan dengan bersih."
           },
           {
-            "description": "Built a WhatsApp login flow where users request a login link through the TADA WhatsApp chatbot, with request validation and secure token generation to reduce OTP costs.",
-            "descriptionId": "Membangun login flow melalui WhatsApp, di mana user secara aktif meminta link login lewat chatbot WhatsApp TADA. Flow ini mencakup validasi request dan generate token secara secure untuk mengurangi biaya OTP."
+            "description": "Built event-driven eVoucher distribution over WhatsApp, email, and SMS with a focus on delivery performance, and added a hold status to reduce fraud.",
+            "descriptionId": "Membangun distribusi eVoucher berbasis event-driven melalui WhatsApp, email, dan SMS dengan fokus pada performance pengiriman, serta menambahkan status hold untuk membantu mengurangi fraud."
           },
           {
-            "description": "Implemented sensitive data masking across API endpoints.",
-            "descriptionId": "Menerapkan masking untuk sensitive data di berbagai API endpoint."
-          },
-          {
-            "description": "Handled secure card and balance migration flows, addressing race conditions and using the saga pattern to recover from service failures.",
-            "descriptionId": "Menangani card migration flow dan migrasi saldo user secara secure, termasuk mengatasi race condition dan menggunakan saga pattern untuk recovery saat terjadi service failure."
-          },
-          {
-            "description": "Implemented a new hold status for eVouchers to help reduce fraud.",
-            "descriptionId": "Menerapkan status hold baru pada eVoucher untuk membantu mengurangi fraud."
-          },
-          {
-            "description": "Handled eVoucher distribution through WhatsApp, email, and SMS using an event-driven system with a focus on delivery performance.",
-            "descriptionId": "Menangani distribusi eVoucher melalui WhatsApp, email, dan SMS menggunakan event-driven system dengan fokus pada performance pengiriman."
+            "description": "Maintained and scaled the SaaS background worker monorepo, covering asynchronous runners, batch customer rewards, and atomic card balance and wallet unification.",
+            "descriptionId": "Mengelola dan mengembangkan monorepo background worker SaaS untuk asynchronous runner, pemrosesan reward pelanggan secara batch, serta penyatuan saldo kartu dan wallet secara atomic."
           }
         ]
       },
@@ -106,24 +45,37 @@
         "techStack": ["Node.js", "Express JS", "PostgreSQL", "MongoDB", "Redis", "REST APIs", "Webhooks"],
         "workDetails": [
           {
-            "description": "Handled payment transaction verification and reconciliation across Midtrans, Xendit, and Billplz, checking transaction status when webhooks failed to arrive to keep internal payment records aligned with gateway data.",
-            "descriptionId": "Menangani verifikasi dan rekonsiliasi transaksi pembayaran di Midtrans, Xendit, dan Billplz, dengan mengecek status transaksi saat webhook gagal diterima agar data pembayaran internal tetap sesuai dengan data payment gateway."
+            "description": "Built payment reconciliation for Midtrans, Xendit, and Billplz that checks transaction status when webhooks fail to arrive, keeping internal payment records consistent with gateway data.",
+            "descriptionId": "Membangun rekonsiliasi pembayaran untuk Midtrans, Xendit, dan Billplz yang mengecek status transaksi saat webhook gagal diterima, sehingga data pembayaran internal tetap konsisten dengan data payment gateway."
           },
           {
             "description": "Integrated logistics APIs from GoSend, Lalamove, SiCepat, and Shipper, from specification review through production rollout, to automate delivery fulfillment.",
             "descriptionId": "Menangani integrasi API logistik GoSend, Lalamove, SiCepat, dan Shipper, dari review spesifikasi hingga rollout ke production, untuk mengotomatisasi fulfillment pengiriman."
           },
           {
-            "description": "Integrated fulfillment using Tokopedia for physical items, alongside digital fulfillment APIs for RajaBiller, BPJS, mobile data, and gold products, to automate fulfillment and expand the product catalog.",
-            "descriptionId": "Menangani integrasi fulfillment menggunakan Tokopedia untuk barang fisik, serta API digital fulfillment untuk RajaBiller, BPJS, paket data, dan produk emas, untuk mengotomatisasi fulfillment dan memperluas katalog produk."
+            "description": "Integrated Tokopedia for physical-item fulfillment and digital fulfillment APIs (RajaBiller, BPJS, mobile data, gold), plus vFirst messaging and Lark APIs for automated messaging and internal workflows.",
+            "descriptionId": "Mengintegrasikan Tokopedia untuk fulfillment barang fisik dan API digital fulfillment (RajaBiller, BPJS, paket data, emas), serta API messaging vFirst dan Lark untuk pengiriman pesan otomatis dan workflow operasional internal."
+          }
+        ]
+      },
+      {
+        "team": {
+          "en": "Site Reliability Engineering",
+          "id": "Site Reliability Engineering"
+        },
+        "techStack": ["Node.js", "Bash", "PostgreSQL", "Elasticsearch", "Grafana", "Loki", "Claude Code", "Lark API", "Docker", "Kubernetes", "GitLab CI/CD", "Linux"],
+        "workDetails": [
+          {
+            "description": "Built SRE Assistant, an AI assistant that helps investigate issues within each project's scope by reviewing the codebase and Grafana telemetry.",
+            "descriptionId": "Membangun SRE Assistant, AI assistant yang membantu investigasi issue sesuai scope project dengan memeriksa codebase dan telemetry di Grafana."
           },
           {
-            "description": "Integrated vFirst messaging APIs to support automated message delivery.",
-            "descriptionId": "Mengintegrasikan API messaging vFirst untuk mendukung pengiriman pesan otomatis."
+            "description": "Handled client issue tickets, including investigating issues, documenting root-cause analysis (RCA), and creating hotfixes.",
+            "descriptionId": "Menangani ticket issue dari klien, mulai dari investigasi issue, penyusunan dokumen root-cause analysis (RCA), hingga pembuatan hotfix."
           },
           {
-            "description": "Integrated Lark APIs to automate internal operational workflows.",
-            "descriptionId": "Mengintegrasikan API Lark untuk mengotomatisasi workflow operasional internal."
+            "description": "Created GitLab CI/CD pipelines to automate security checks.",
+            "descriptionId": "Membuat pipeline GitLab CI/CD untuk menjalankan security checks secara otomatis."
           }
         ]
       }

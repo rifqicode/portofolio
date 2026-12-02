@@ -2,7 +2,6 @@ import { jsPDF } from 'jspdf';
 
 import biodata from '../assets/data/biodata.json';
 import projectsData from '../assets/data/projects.json';
-import site from '../assets/data/site.json';
 import skillsData from '../assets/data/skills.json';
 import workData from '../assets/data/work.json';
 
@@ -61,29 +60,16 @@ export function generateAndDownloadCV(language = 'en') {
   doc.text(biodata.name.toUpperCase(), 105, y, { align: 'center' });
   y += 5.5;
 
-  // Header: Role Headline (exact wording from webpage)
-  doc.setFont('helvetica', 'normal');
-  doc.setFontSize(9.5);
-  doc.setTextColor(55, 65, 81);
-  const headlineLines = doc.splitTextToSize(biodata.roleHeadline[language], contentWidth);
-  headlineLines.forEach((line) => {
-    doc.text(line, 105, y, { align: 'center' });
-    y += 4.2;
-  });
-
-  // Header: Location (exact wording from webpage)
-  y += 0.5;
-  doc.setFontSize(8.5);
-  doc.setTextColor(75, 85, 99);
-  doc.text(biodata.location[language], 105, y, { align: 'center' });
-  y += 4;
-
   // Header: Contact Details
-  const contactText = `${biodata.email}   |   +62 821-2307-3107   |   github.com/rifqicode   |   ${site.siteUrl.replace(/^https?:\/\//, '')}`;
+  doc.setFont('helvetica', 'normal');
+  const contactText = `${biodata.email}   |   +62 821-2307-3107   |   github.com/rifqicode   |   linkedin.com/in/m-rifqi-imam-saputra`;
   doc.setFontSize(8.5);
   doc.setTextColor(75, 85, 99);
-  doc.text(contactText, 105, y, { align: 'center' });
-  y += 3;
+  doc.splitTextToSize(contactText, contentWidth).forEach((line) => {
+    doc.text(line, 105, y, { align: 'center' });
+    y += 4;
+  });
+  y -= 1;
 
   // Header separator line
   doc.setDrawColor(30, 41, 59);
@@ -155,14 +141,19 @@ export function generateAndDownloadCV(language = 'en') {
         doc.setFontSize(9.5);
         doc.setTextColor(31, 41, 55);
         doc.text(track.team[language] || track.team.en, margin + 2, y);
+        y += 4.3;
 
         if (track.techStack && track.techStack.length > 0) {
           doc.setFont('helvetica', 'normal');
           doc.setFontSize(8.5);
           doc.setTextColor(100, 116, 139);
-          doc.text(track.techStack.join(', '), margin + contentWidth, y, { align: 'right' });
+          doc.splitTextToSize(track.techStack.join(', '), contentWidth - 4).forEach((line) => {
+            checkPageBreak(4);
+            doc.text(line, margin + 2, y);
+            y += 4;
+          });
+          y += 0.5;
         }
-        y += 4.3;
 
         track.workDetails.forEach((detail) => {
           const text = isId && detail.descriptionId ? detail.descriptionId : detail.description;
@@ -228,14 +219,19 @@ export function generateAndDownloadCV(language = 'en') {
     doc.setTextColor(17, 24, 39);
     const titleWithBadge = proj.badge ? `${proj.name} (${proj.badge})` : proj.name;
     doc.text(titleWithBadge, margin, y);
+    y += 4.3;
 
     if (proj.tags && proj.tags.length > 0) {
       doc.setFont('helvetica', 'normal');
       doc.setFontSize(8.5);
       doc.setTextColor(100, 116, 139);
-      doc.text(proj.tags.join(', '), margin + contentWidth, y, { align: 'right' });
+      doc.splitTextToSize(proj.tags.join(', '), contentWidth - 4).forEach((line) => {
+        checkPageBreak(4);
+        doc.text(line, margin + 2, y);
+        y += 4;
+      });
+      y += 0.5;
     }
-    y += 4.3;
 
     const desc = isId && proj.descriptionId ? proj.descriptionId : proj.description;
     const descLines = doc.splitTextToSize(desc, contentWidth - 4);

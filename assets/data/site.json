@@ -1,7 +1,7 @@
 {
   "siteUrl": "https://rifqicode-portofolio.vercel.app",
   "title": "Muhammad Rifqi - Senior Backend Engineer | Distributed Systems",
-  "description": "Portfolio of Muhammad Rifqi, Senior Backend Engineer with 7+ years of production experience in scalable distributed systems, Go, Node.js, Kafka CDC streaming pipelines, and enterprise integrations. Open for remote roles and consulting.",
+  "description": "Portfolio of Muhammad Rifqi, Senior Backend Engineer with 8+ years of production experience in scalable distributed systems, Kafka CDC streaming pipelines, and payment and vendor integrations. Open for remote roles and consulting.",
   "keywords": "Muhammad Rifqi, rifqicode, Senior Backend Engineer, Distributed Systems, Microservices, Golang, Go, Node.js, Kafka, Debezium, PostgreSQL, Redis, Indonesia Software Engineer, Remote Backend Engineer, API Architecture, Freelance Backend Consultant",
   "author": "Muhammad Rifqi Imam Saputra",
   "socialLinks": [
@@ -9,6 +9,11 @@
       "label": "GitHub",
       "url": "https://github.com/rifqicode",
       "icon": "fab fa-github"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/m-rifqi-imam-saputra/",
+      "icon": "fab fa-linkedin"
     },
     {
       "label": "Email",

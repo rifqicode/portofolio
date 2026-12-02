@@ -32,6 +32,7 @@ const schemaData = {
       },
       sameAs: [
         biodata.githubUrl,
+        biodata.linkedinUrl,
       ],
       worksFor: {
         '@type': 'Organization',
@@ -116,7 +117,7 @@ export default function Home() {
     ? `${biodata.name} - Senior Backend Engineer | Sistem Terdistribusi`
     : site.title;
   const pageDescription = isId
-    ? `Portofolio ${biodata.name}, Senior Backend Engineer dengan 7+ tahun pengalaman membangun arsitektur sistem terdistribusi, microservices Go & Node.js, event-driven streaming Kafka & CDC, dan integrasi enterprise.`
+    ? `Portofolio ${biodata.name}, Senior Backend Engineer dengan 8+ tahun pengalaman membangun arsitektur sistem terdistribusi, event-driven streaming Kafka & CDC, serta integrasi pembayaran dan vendor.`
     : site.description;
 
   return (

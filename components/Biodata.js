@@ -90,6 +90,18 @@ export default function Biodata({ language = 'en' }) {
             <span>GitHub</span>
           </a>
 
+          {/* LinkedIn link */}
+          <a
+            href={biodata.linkedinUrl}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="LinkedIn profile"
+            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-surface-border bg-white px-4 py-2.5 text-xs font-semibold text-text-primary transition hover:border-surface-border-strong hover:bg-surface-subtle hover:text-sky-700"
+          >
+            <i aria-hidden="true" className="fab fa-linkedin text-sm"></i>
+            <span>LinkedIn</span>
+          </a>
+
           {/* WhatsApp link */}
           <a
             href={`https://wa.me/${biodata.whatsapp}?text=Halo%20Rifqi,%20saya%20tertarik%20untuk%20diskusi%20mengenai%20project%20backend`}
