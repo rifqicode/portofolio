@@ -27,6 +27,9 @@ module.exports = {
         body: ['Plus Jakarta Sans', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
         mono: ['JetBrains Mono', 'monospace'],
       },
+      gridTemplateColumns: {
+        nav: 'auto 1fr auto',
+      },
       boxShadow: {
         subtle: '0 1px 2px 0 rgba(0, 0, 0, 0.05)',
         card: '0 1px 3px 0 rgba(0, 0, 0, 0.07), 0 1px 2px 0 rgba(0, 0, 0, 0.04)',

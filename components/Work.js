@@ -119,7 +119,7 @@ export default function Work({ language = 'en' }) {
           ref={timelineContainerRef}
           className="relative w-full overflow-x-auto scrollbar-none py-2"
         >
-          <div className="relative min-w-[420px] sm:min-w-0 mx-16 sm:mx-16 h-24 flex items-center">
+          <div className="relative mx-12 sm:mx-16 h-24 flex items-center">
             {/* Background Grey Line */}
             <div className="absolute top-1/2 -translate-y-1/2 left-0 right-0 h-[2px] bg-surface-border" />
 
@@ -152,7 +152,7 @@ export default function Work({ language = 'en' }) {
                 >
                   {/* Date label positioned ABOVE the line */}
                   <span
-                    className={`absolute -top-7 sm:-top-8 left-1/2 -translate-x-1/2 whitespace-nowrap font-mono text-xs transition-all ${
+                    className={`absolute -top-7 sm:-top-8 left-1/2 -translate-x-1/2 whitespace-nowrap font-mono text-[10px] sm:text-xs transition-all ${
                       isActive
                         ? 'font-bold text-black scale-105'
                         : isPassed
@@ -160,7 +160,8 @@ export default function Work({ language = 'en' }) {
                         : 'text-text-muted group-hover:text-text-secondary'
                     }`}
                   >
-                    {yearBadge}
+                    <span className="sm:hidden">{yearBadge.replace(' - ', '–')}</span>
+                    <span className="hidden sm:inline">{yearBadge}</span>
                   </span>
 
                   {/* Circular dot on the line */}
@@ -176,7 +177,7 @@ export default function Work({ language = 'en' }) {
 
                   {/* Company label positioned BELOW the line */}
                   <span
-                    className={`absolute -bottom-7 sm:-bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap text-xs sm:text-sm transition-colors text-center ${
+                    className={`absolute -bottom-7 sm:-bottom-8 left-1/2 -translate-x-1/2 whitespace-nowrap text-[11px] sm:text-sm transition-colors text-center ${
                       isActive
                         ? 'font-bold text-black'
                         : isPassed
@@ -194,7 +195,7 @@ export default function Work({ language = 'en' }) {
       </div>
 
       {/* Content Area: Single Card with Side Navigation Buttons */}
-      <div className="relative grid grid-cols-2 gap-3 sm:flex sm:items-center sm:gap-4 w-full">
+      <div className="relative grid grid-cols-nav items-center gap-3 sm:flex sm:items-center sm:gap-4 w-full">
         {/* Previous Button (Left) */}
         <button
           onClick={handlePrev}
@@ -206,8 +207,20 @@ export default function Work({ language = 'en' }) {
           <ChevronLeftIcon className="h-5 w-5 sm:h-6 sm:w-6 stroke-[2.5]" />
         </button>
 
+        {/* Mobile step indicator (fills the gap between prev/next) */}
+        <div className="flex items-center justify-center gap-1.5 sm:hidden" aria-hidden="true">
+          {experiences.map((exp, idx) => (
+            <span
+              key={exp.companyName}
+              className={`h-1.5 rounded-full transition-all duration-200 ${
+                idx === activeIndex ? 'w-5 bg-black' : 'w-1.5 bg-surface-border-strong'
+              }`}
+            />
+          ))}
+        </div>
+
         {/* Content Card (Center) */}
-        <div className="order-3 col-span-2 min-w-0 sm:order-none sm:flex-1">
+        <div className="order-3 col-span-3 min-w-0 sm:order-none sm:flex-1">
           <article
             key={activeIndex}
             className={`w-full clean-card rounded-2xl p-4 sm:p-8 ${
