@@ -157,10 +157,10 @@ export function generateAndDownloadCV(language = 'en') {
 
         track.workDetails.forEach((detail) => {
           const text = isId && detail.descriptionId ? detail.descriptionId : detail.description;
-          const bulletLines = doc.splitTextToSize(text, contentWidth - 7);
-          checkPageBreak(bulletLines.length * 4.3 + 1);
           doc.setFont('helvetica', 'normal');
           doc.setFontSize(9.5);
+          const bulletLines = doc.splitTextToSize(text, contentWidth - 7);
+          checkPageBreak(bulletLines.length * 4.3 + 1);
           doc.setTextColor(31, 41, 55);
           bulletLines.forEach((line, lIdx) => {
             if (lIdx === 0) {
@@ -183,10 +183,10 @@ export function generateAndDownloadCV(language = 'en') {
 
       job.workDetails.forEach((detail) => {
         const text = isId && detail.descriptionId ? detail.descriptionId : detail.description;
-        const bulletLines = doc.splitTextToSize(text, contentWidth - 7);
-        checkPageBreak(bulletLines.length * 4.3 + 1);
         doc.setFont('helvetica', 'normal');
         doc.setFontSize(9.5);
+        const bulletLines = doc.splitTextToSize(text, contentWidth - 7);
+        checkPageBreak(bulletLines.length * 4.3 + 1);
         doc.setTextColor(31, 41, 55);
         bulletLines.forEach((line, lIdx) => {
           if (lIdx === 0) {
@@ -234,10 +234,10 @@ export function generateAndDownloadCV(language = 'en') {
     }
 
     const desc = isId && proj.descriptionId ? proj.descriptionId : proj.description;
-    const descLines = doc.splitTextToSize(desc, contentWidth - 4);
-    checkPageBreak(descLines.length * 4.3 + 1);
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(9.5);
+    const descLines = doc.splitTextToSize(desc, contentWidth - 4);
+    checkPageBreak(descLines.length * 4.3 + 1);
     doc.setTextColor(55, 65, 81);
     descLines.forEach((line) => {
       doc.text(line, margin + 2, y);

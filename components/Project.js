@@ -1,64 +1,6 @@
 import projectsData from '../assets/data/projects.json';
 import biodata from '../assets/data/biodata.json';
 
-function renderStatusBadge(badge) {
-  if (!badge) return null;
-
-  if (badge === 'Live SaaS' || badge === 'Live Production') {
-    return (
-      <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-semibold text-emerald-700 border border-emerald-200">
-        <span className="relative flex h-2 w-2">
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-          <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-        </span>
-        {badge}
-      </span>
-    );
-  }
-
-  if (badge === 'Distributed Engine') {
-    return (
-      <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-semibold text-amber-800 border border-amber-200">
-        <span className="material-symbols-outlined text-[13px] text-amber-600">bolt</span>
-        {badge}
-      </span>
-    );
-  }
-
-  if (badge === 'RESTful API') {
-    return (
-      <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-semibold text-blue-700 border border-blue-200">
-        <span className="material-symbols-outlined text-[13px] text-blue-600">terminal</span>
-        {badge}
-      </span>
-    );
-  }
-
-  if (badge === 'Real-time WebSocket') {
-    return (
-      <span className="inline-flex items-center gap-1.5 rounded-full bg-purple-50 px-2.5 py-0.5 text-xs font-semibold text-purple-700 border border-purple-200">
-        <span className="material-symbols-outlined text-[13px] text-purple-600">sync_alt</span>
-        {badge}
-      </span>
-    );
-  }
-
-  if (badge === 'Desktop App') {
-    return (
-      <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-semibold text-amber-700 border border-amber-200">
-        <span className="material-symbols-outlined text-[13px] text-amber-600">desktop_windows</span>
-        {badge}
-      </span>
-    );
-  }
-
-  return (
-    <span className="inline-flex items-center rounded-full bg-surface-muted px-2.5 py-0.5 text-xs font-semibold text-text-secondary border border-surface-border">
-      {badge}
-    </span>
-  );
-}
-
 export default function Project({ language = 'en' }) {
   const isId = language === 'id';
 
@@ -83,31 +25,17 @@ export default function Project({ language = 'en' }) {
               }`}
             >
               <div>
-                {/* Header: Icon + Name + Status Badge */}
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-surface-border pb-3.5">
-                  <div className="flex min-w-0 items-center gap-2.5">
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-surface-border bg-surface-muted text-text-primary">
-                      <span className="material-symbols-outlined text-[18px]">
-                        {project.icon || 'folder'}
-                      </span>
-                    </div>
-                    <h3 className="min-w-0 break-words font-mono text-base font-bold text-text-primary sm:text-lg">
-                      {project.name}
-                    </h3>
-                  </div>
-                  {renderStatusBadge(project.badge)}
-                </div>
+                <h3 className="break-words text-lg font-bold tracking-tight text-text-primary sm:text-xl">
+                  {project.name}
+                </h3>
 
-                {/* Description */}
-                <p className="mt-4 text-sm leading-relaxed text-text-secondary sm:text-sm">
-                  {isId && project.descriptionId
-                    ? project.descriptionId
-                    : project.description}
+                <p className="mt-2 text-sm leading-relaxed text-text-secondary">
+                  {isId ? project.summaryId : project.summary}
                 </p>
               </div>
 
               {/* Links / Actions */}
-              <div className="mt-6 flex flex-wrap items-center gap-2.5 border-t border-surface-border pt-4">
+              <div className="mt-5 flex flex-wrap items-center gap-2.5">
                 {!isGithubMain && (
                   <a
                     href={project.url}

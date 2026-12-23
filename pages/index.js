@@ -1,5 +1,6 @@
 import Head from 'next/head';
-import { useEffect, useState } from 'react';
+import { useRouter } from 'next/router';
+import { useEffect } from 'react';
 
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
@@ -88,36 +89,30 @@ const schemaData = {
 };
 
 export default function Home() {
-  const [language, setLanguage] = useState('en');
+  const router = useRouter();
+  const language = router.locale === 'id' ? 'id' : 'en';
 
+  // Remember the language so /cv downloads the matching version
   useEffect(() => {
     try {
-      const saved = localStorage.getItem('preferred_language');
-      if (saved === 'en' || saved === 'id') {
-        setLanguage(saved);
-        document.documentElement.lang = saved;
-      }
+      localStorage.setItem('preferred_language', language);
     } catch (e) {
       // ignore
     }
-  }, []);
+  }, [language]);
 
   const handleLanguageChange = (lang) => {
-    setLanguage(lang);
-    try {
-      localStorage.setItem('preferred_language', lang);
-      document.documentElement.lang = lang;
-    } catch (e) {
-      // ignore
-    }
+    router.push('/', undefined, { locale: lang, scroll: false });
   };
 
   const isId = language === 'id';
+  const idUrl = `${site.siteUrl}/id`;
+  const pageUrl = isId ? idUrl : site.siteUrl;
   const pageTitle = isId
     ? `${biodata.name} - Senior Backend Engineer | Sistem Terdistribusi`
     : site.title;
   const pageDescription = isId
-    ? `Portofolio ${biodata.name}, Senior Backend Engineer dengan 8+ tahun pengalaman membangun arsitektur sistem terdistribusi, event-driven streaming Kafka & CDC, serta integrasi pembayaran dan vendor.`
+    ? `Portofolio ${biodata.shortName}, Senior Backend Engineer 8+ tahun di sistem terdistribusi, Kafka CDC, dan integrasi pembayaran. Terbuka untuk kerja remote.`
     : site.description;
 
   return (
@@ -133,16 +128,16 @@ export default function Home() {
         <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
 
         {/* Canonical Link */}
-        <link rel="canonical" href={site.siteUrl} />
+        <link rel="canonical" href={pageUrl} />
 
         {/* Multi-language / Alternate Tags */}
         <link rel="alternate" hrefLang="en" href={site.siteUrl} />
-        <link rel="alternate" hrefLang="id" href={site.siteUrl} />
+        <link rel="alternate" hrefLang="id" href={idUrl} />
         <link rel="alternate" hrefLang="x-default" href={site.siteUrl} />
 
         {/* Open Graph / Facebook */}
         <meta property="og:type" content="profile" />
-        <meta property="og:url" content={site.siteUrl} />
+        <meta property="og:url" content={pageUrl} />
         <meta property="og:site_name" content={`${biodata.shortName} Portfolio`} />
         <meta property="og:title" content={pageTitle} />
         <meta property="og:description" content={pageDescription} />
@@ -160,7 +155,7 @@ export default function Home() {
 
         {/* Twitter Card */}
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:url" content={site.siteUrl} />
+        <meta name="twitter:url" content={pageUrl} />
         <meta name="twitter:title" content={pageTitle} />
         <meta name="twitter:description" content={pageDescription} />
         <meta name="twitter:image" content={`${site.siteUrl}/og-image.png`} />
