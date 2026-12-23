@@ -17,6 +17,8 @@ export default function CVDirectDownload() {
       const queryLang = router.query.lang;
       if (queryLang === 'en' || queryLang === 'id') {
         selectedLang = queryLang;
+      } else if (router.locale === 'id') {
+        selectedLang = 'id';
       } else {
         const saved = localStorage.getItem('preferred_language');
         if (saved === 'en' || saved === 'id') {
@@ -30,7 +32,7 @@ export default function CVDirectDownload() {
     setLanguage(selectedLang);
     generateAndDownloadCV(selectedLang);
     setDownloaded(true);
-  }, [router.query.lang]);
+  }, [router.query.lang, router.locale]);
 
   const isId = language === 'id';
 
@@ -76,7 +78,7 @@ export default function CVDirectDownload() {
               <span>{isId ? 'Unduh Ulang' : 'Download Again'}</span>
             </button>
 
-            <Link href="/">
+            <Link href="/" locale={language}>
               <a className="w-full inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-lg border border-surface-border bg-white px-4 py-2 text-xs font-semibold text-text-secondary transition hover:border-surface-border-strong hover:text-black">
                 <span className="material-symbols-outlined text-[16px]">arrow_back</span>
                 <span>{isId ? 'Ke Beranda' : 'Back Home'}</span>

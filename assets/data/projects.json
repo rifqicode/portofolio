@@ -1,28 +1,30 @@
 [
   {
-    "name": "HPP Tracker",
+    "name": "Ekatra",
+    "summary": "Helps culinary businesses calculate recipe cost per portion, track ingredient stock with FIFO/FEFO costing, and manage multiple outlets with role-based access.",
+    "summaryId": "Membantu bisnis kuliner menghitung HPP resep per porsi, melacak stok bahan baku dengan metode FIFO/FEFO, dan mengelola banyak outlet dengan akses berbasis peran.",
     "description": "Production SaaS application engineered for culinary (F&B) businesses to automate per-portion recipe COGS (HPP) calculation, track raw inventory using FIFO/FEFO costing methods, enforce role-based multi-outlet access control, and process subscription billing via a payment gateway integration.",
     "descriptionId": "Aplikasi SaaS produksi untuk bisnis kuliner (F&B) yang mengotomasi kalkulasi HPP resep per porsi, mengelola inventaris bahan baku dengan metode valuasi FIFO/FEFO, menerapkan kontrol akses multi-outlet berbasis peran, serta memproses pembayaran langganan melalui integrasi payment gateway.",
-    "icon": "calculate",
     "badge": "Live SaaS",
     "tags": ["React", "TypeScript", "Vite", "Go", "Gin", "PostgreSQL", "Redis", "Payment Gateway"],
-    "url": "https://hpp-ui.vercel.app/",
-    "githubUrl": "https://github.com/rifqicode/hpp-ui"
+    "url": "https://ekatra-pos.vercel.app/"
   },
   {
-    "name": "worker",
+    "name": "Worker Pilot",
+    "summary": "Picks up jobs from Kafka, stores their state in PostgreSQL, and runs them through bounded Go worker pools so memory usage stays under control.",
+    "summaryId": "Mengambil job dari Kafka, menyimpan statusnya di PostgreSQL, lalu menjalankannya lewat worker pool Go yang dibatasi agar pemakaian memori tetap terkendali.",
     "description": "Distributed background worker architecture built in Go, orchestrating asynchronous tasks via Apache Kafka topic queues, persisting transactional job state in PostgreSQL, and executing jobs through bounded goroutine worker pools with backpressure control to prevent container memory exhaustion.",
     "descriptionId": "Arsitektur background worker terdistribusi berbasis Go, mengorkestrasi tugas asinkron melalui antrean Apache Kafka, menyimpan status transaksi job di PostgreSQL, dan mengeksekusi tugas menggunakan worker pool goroutine terbatas dengan kendali backpressure guna mencegah kehabisan memori server.",
-    "icon": "settings_suggest",
     "badge": "Distributed Engine",
     "tags": ["Go", "Gin", "PostgreSQL", "Kafka"],
     "url": "https://github.com/rifqicode/worker"
   },
   {
     "name": "Wedding Event Platform",
+    "summary": "Sends wedding invitations over WhatsApp, creates a personalized link preview for each guest, and records attendance by scanning QR codes at the venue.",
+    "summaryId": "Mengirim undangan pernikahan lewat WhatsApp, membuat preview link khusus untuk tiap tamu, dan mencatat kehadiran lewat scan QR code di lokasi.",
     "description": "Production event management platform featuring rate-limited WhatsApp dispatch via WAHA, dynamic per-guest OpenGraph metadata image generation, real-time on-site QR code attendance scanning backed by Supabase, and edge caching verified under k6 load tests at 200 concurrent virtual users (VUs).",
     "descriptionId": "Platform manajemen acara skala produksi dengan otomasi pengiriman undangan WhatsApp via WAHA berjadwal anti-spam, pembuatan gambar OpenGraph dinamis per tamu, pemindaian QR code kehadiran di lokasi berbasis Supabase, dan edge caching yang divalidasi uji beban k6 pada 200 virtual user (VU) konkuren.",
-    "icon": "qr_code_scanner",
     "badge": "Live Production",
     "tags": ["Next.js", "TypeScript", "Supabase", "WAHA", "k6"],
     "url": "https://ringforeverstarts.site/andri-suroso-z8hh",
@@ -30,9 +32,10 @@
   },
   {
     "name": "qark",
+    "summary": "Guides AI coding agents by change risk: small edits go straight through, while high-impact changes need an approved plan, code review, and QA.",
+    "summaryId": "Mengarahkan AI coding agent sesuai risiko perubahan: edit kecil langsung dikerjakan, sedangkan perubahan berdampak besar wajib lewat plan yang disetujui, code review, dan QA.",
     "description": "Open-source, impact-aware AI development workflow for Claude Code, Codex, and Antigravity. Routes low-risk edits straight through, requires an approved technical plan before changes to business rules, data integrity, security, or API contracts, and gates delivery behind read-only code review and independent QA with reported evidence.",
     "descriptionId": "Workflow pengembangan berbasis AI yang open-source dan sadar dampak untuk Claude Code, Codex, dan Antigravity. Perubahan berisiko rendah langsung dikerjakan, sedangkan perubahan pada business rule, integritas data, keamanan, atau kontrak API wajib melalui technical plan yang disetujui, lalu melewati code review read-only dan QA independen dengan laporan bukti.",
-    "icon": "account_tree",
     "badge": "AI Workflow",
     "tags": ["JavaScript", "Claude Code", "Codex", "Antigravity"],
     "url": "https://github.com/rifqicode/qark"

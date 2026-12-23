@@ -26,6 +26,11 @@ module.exports = {
   poweredByHeader: false,
   compress: true,
   optimizeFonts: true,
+  i18n: {
+    locales: ['en', 'id'],
+    defaultLocale: 'en',
+    localeDetection: false,
+  },
   async headers() {
     return [
       {
